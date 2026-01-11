@@ -1,7 +1,9 @@
+import MainComponent from "./MainComponent";
+
 export default function Home() {
   return (
     <div className="">
-      <h1>Test</h1>
+      <MainComponent />
     </div>
   );
 }
