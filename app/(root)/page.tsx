@@ -1,8 +1,10 @@
 import MainComponent from "./MainComponent";
+import Toolbar from "./Toolbar";
 
 export default function Home() {
   return (
-    <div className="p-4">
+    <div className="relative">
+      <Toolbar />
       <MainComponent />
     </div>
   );

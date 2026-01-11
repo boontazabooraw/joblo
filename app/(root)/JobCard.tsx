@@ -5,6 +5,9 @@ import {
   BriefcaseMetalIcon,
   ClockIcon,
   ClockUserIcon,
+  CursorClickIcon,
+  DotsThreeIcon,
+  DotsThreeOutlineIcon,
   MapPinIcon,
 } from "@phosphor-icons/react";
 
@@ -22,13 +25,13 @@ const JobCard = ({
   return (
     <div
       key={id}
-      className="job-card relative overflow-auto rounded-2xl border"
+      className="job-card border-foreground/50 relative border shadow-md"
     >
       <div className="card-title">
         <h1 className="job-title px-2 pt-2 text-2xl font-bold tracking-tight">
           {job_title}
         </h1>
-        <div className="company-info flex flex-col justify-between px-2">
+        <div className="company-info flex flex-col justify-between px-2 pb-8 md:pb-8">
           <h2 className="company-name text-md tracking-wide">{company_name}</h2>
           <div className="job-info flex flex-col gap-2 pt-2 text-xs md:flex-row md:justify-center md:gap-6 md:pt-1">
             <div className="flex gap-2">
@@ -47,16 +50,18 @@ const JobCard = ({
         </div>
       </div>
 
-      <div className="px-2 pt-2 pb-6">
-        <p className="text-end text-xs">Applied at {applied_at.slice(0, 10)}</p>
+      <div className="absolute top-0 right-0 p-2">
+        <DotsThreeIcon size={32} />
       </div>
-
-      <div className="bg-foreground text-background absolute top-0 right-0 p-2">
-        <p className="text-sm">{status}</p>
-      </div>
-      <div className="absolute bottom-1 flex min-w-full items-center justify-center gap-2">
-        <ClockUserIcon size={20} weight="fill" />
-        <p className="text-center text-xs">{created_at.slice(0, 10)}</p>
+      <div className="bg-foreground text-background absolute bottom-0 flex min-h-6 min-w-full items-center justify-center gap-5">
+        <div className="flex items-center gap-1">
+          <CursorClickIcon size={18} />
+          <p className="text-end text-xs">{applied_at.slice(0, 10)}</p>
+        </div>
+        <div className="flex items-center gap-1">
+          <ClockUserIcon size={18} weight="fill" />
+          <p className="text-center text-xs">{created_at.slice(0, 10)}</p>
+        </div>
       </div>
     </div>
   );

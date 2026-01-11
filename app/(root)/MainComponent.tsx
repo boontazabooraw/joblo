@@ -41,6 +41,7 @@ const MainComponent = () => {
           schema: "public",
           table: "job_application",
         },
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         (payload) => {
           fetchApplications();
         },
@@ -53,13 +54,13 @@ const MainComponent = () => {
   }, []);
 
   return (
-    <div>
+    <main className="p-5 lg:ps-22">
       {error ? (
         <>
           <h1>Error loading everything.</h1>
         </>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {jobApplication.map((j) => (
             <JobCard
               key={j.id}
@@ -86,7 +87,7 @@ const MainComponent = () => {
           ))}
         </div>
       )}
-    </div>
+    </main>
   );
 };
 
