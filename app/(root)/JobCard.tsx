@@ -6,10 +6,12 @@ import {
   ClockIcon,
   ClockUserIcon,
   CursorClickIcon,
-  DotsThreeIcon,
-  DotsThreeOutlineIcon,
   MapPinIcon,
+  PencilSimpleIcon,
+  TrashIcon,
 } from "@phosphor-icons/react";
+import Menu from "./Menu";
+import { deleteApplication } from "@/lib/deleteApplication";
 
 const JobCard = ({
   id,
@@ -22,10 +24,19 @@ const JobCard = ({
   applied_at,
   created_at,
 }: JobApplication) => {
+  const handleDelete = async (id: number) => {
+    try {
+      const res = await deleteApplication(id);
+      console.log(`Application gone... ${res}`);
+    } catch (error) {
+      console.error(`Error: ${error}`);
+    }
+  };
+
   return (
     <div
       key={id}
-      className="job-card border-foreground/50 relative border shadow-md"
+      className="job-card border-foreground/50 relative rounded-t-sm border shadow-md"
     >
       <div className="card-title">
         <h1 className="job-title px-2 pt-2 text-2xl font-bold tracking-tight">
@@ -50,8 +61,16 @@ const JobCard = ({
         </div>
       </div>
 
-      <div className="absolute top-0 right-0 p-2">
-        <DotsThreeIcon size={32} />
+      <div className="action-buttons absolute top-0 right-0 flex gap-1 p-2">
+        <button className="action-edit rounded-lg">
+          <PencilSimpleIcon size={32} weight="duotone" />
+        </button>
+        <button
+          className="action-delete rounded-lg"
+          onClick={() => handleDelete(id)}
+        >
+          <TrashIcon size={32} weight="duotone" />
+        </button>
       </div>
       <div className="bg-foreground text-background absolute bottom-0 flex min-h-6 min-w-full items-center justify-center gap-5">
         <div className="flex items-center gap-1">

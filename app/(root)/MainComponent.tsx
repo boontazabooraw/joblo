@@ -5,6 +5,7 @@ import supabase from "@/lib/supabase-client";
 import { PostgrestError } from "@supabase/supabase-js";
 import { JobApplication } from "@/lib/types";
 import JobCard from "./JobCard";
+import CreateForm from "./CreateForm";
 
 const MainComponent = () => {
   const [jobApplication, setJobApplication] = useState<JobApplication[]>([]);
@@ -54,7 +55,7 @@ const MainComponent = () => {
   }, []);
 
   return (
-    <main className="p-5 lg:ps-22">
+    <main className="relative p-5 lg:ps-22">
       {error ? (
         <>
           <h1>Error loading everything.</h1>
@@ -85,6 +86,7 @@ const MainComponent = () => {
               updated_at={null}
             />
           ))}
+          <CreateForm isTriggered={false} />
         </div>
       )}
     </main>
