@@ -18,7 +18,7 @@ export interface JobApplication {
   applied_at: string;
 
   recruiter_email: string | null;
-  job_positing_url: string | null;
+  job_posting_url: string | null;
 
   notes: string | null;
   priority: string | null;
@@ -27,6 +27,23 @@ export interface JobApplication {
   updated_at: string | null;
 }
 
+export interface ApplicationDetails {
+  job_title: string;
+  company_name: string;
+  company_location: string;
+  job_type: string;
+  work_mode: string;
+  status: string;
+  date_applied: string;
+  priority: string;
+  company_website?: string;
+  job_description?: string;
+  salary?: string;
+  currency?: string;
+  recruiter_email?: string;
+  job_posting_url?: string;
+  notes?: string;
+}
 /*
 id, company_name, company_website, company_location, job_title, job_type, work_mode, status, applied_at, created_at
 */

@@ -3,13 +3,18 @@
 import { useEffect, useState } from "react";
 import supabase from "@/lib/supabase-client";
 import { PostgrestError } from "@supabase/supabase-js";
-import { JobApplication } from "@/lib/types";
+import { JobApplication } from "@/types";
 import JobCard from "./JobCard";
 import CreateForm from "./CreateForm";
+
+interface IForm {
+  isTriggered: boolean;
+}
 
 const MainComponent = () => {
   const [jobApplication, setJobApplication] = useState<JobApplication[]>([]);
   const [error, setError] = useState<PostgrestError | null>(null);
+  const [formTriggered, setFormTriggered] = useState<IForm>(false);
 
   const fetchApplications = async () => {
     try {
@@ -56,6 +61,7 @@ const MainComponent = () => {
 
   return (
     <main className="relative p-5 lg:ps-22">
+      <CreateForm isTriggered={formTriggered} />
       {error ? (
         <>
           <h1>Error loading everything.</h1>
@@ -80,13 +86,12 @@ const MainComponent = () => {
               salary={null}
               currency={null}
               recruiter_email={null}
-              job_positing_url={null}
+              job_posting_url={null}
               notes={null}
               priority={null}
               updated_at={null}
             />
           ))}
-          <CreateForm isTriggered={false} />
         </div>
       )}
     </main>

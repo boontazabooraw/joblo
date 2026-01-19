@@ -1,6 +1,6 @@
 "use client";
 
-import { JobApplication } from "@/lib/types";
+import { JobApplication } from "@/types";
 import {
   BriefcaseMetalIcon,
   ClockIcon,
