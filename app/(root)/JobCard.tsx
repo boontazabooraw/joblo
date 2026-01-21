@@ -12,7 +12,6 @@ import {
   XSquareIcon,
 } from "@phosphor-icons/react";
 import { deleteApplication } from "@/lib/deleteApplication";
-import CreateForm from "./CreateForm";
 import { useState } from "react";
 import EditForm from "./EditForm";
 
