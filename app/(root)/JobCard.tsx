@@ -14,6 +14,7 @@ import {
 import { deleteApplication } from "@/lib/deleteApplication";
 import { useState } from "react";
 import EditForm from "./EditForm";
+import { setTimeout } from "node:timers/promises";
 
 const JobCard = ({
   id,
@@ -32,11 +33,12 @@ const JobCard = ({
   notes,
 }: JobApplication) => {
   const [isEditing, setIsEditing] = useState(false);
+  const [isDelete, setDelete] = useState(false);
 
   const handleDelete = async (id: number) => {
     try {
       const res = await deleteApplication(id);
-      console.log(`Application gone... ${res}`);
+      console.log(`Application gone...`);
     } catch (error) {
       console.error(`Error: ${error}`);
     }
@@ -45,7 +47,7 @@ const JobCard = ({
   return (
     <div
       key={id}
-      className="job-card border-foreground/50 relative rounded-t-sm border shadow-md"
+      className={`${isDelete && "opacity-0"}job-card border-foreground/50 relative rounded-t-sm border shadow-md transition-all duration-300`}
     >
       <div className="absolute z-30">
         <EditForm

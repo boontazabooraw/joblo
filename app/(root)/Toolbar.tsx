@@ -1,16 +1,24 @@
 "use client";
 
 import { FolderPlusIcon, XSquareIcon } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import CreateForm from "./CreateForm";
 
 const Toolbar = () => {
   const [formTriggered, setFormTriggered] = useState(false);
 
+  const handleCreateForm = useCallback(() => {
+    setFormTriggered(!formTriggered);
+  }, [formTriggered]);
+
+  const handleDataFromForm = (triggered: boolean) => {
+    setFormTriggered(triggered);
+  }
+
   return (
     <>
       <div className="absolute z-30">
-        <CreateForm isTriggered={formTriggered}>
+        <CreateForm isTriggered={formTriggered} handleCreateForm={handleDataFromForm}>
           <div className="bg-foreground text-background absolute top-0 left-0 flex w-full items-center justify-between p-2">
             <h1 className="px-2 tracking-widest">Create job application</h1>
             <button
