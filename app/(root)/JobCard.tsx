@@ -9,9 +9,12 @@ import {
   MapPinIcon,
   PencilSimpleIcon,
   TrashIcon,
+  XSquareIcon,
 } from "@phosphor-icons/react";
-import Menu from "./Menu";
 import { deleteApplication } from "@/lib/deleteApplication";
+import CreateForm from "./CreateForm";
+import { useState } from "react";
+import EditForm from "./EditForm";
 
 const JobCard = ({
   id,
@@ -23,7 +26,14 @@ const JobCard = ({
   status,
   applied_at,
   created_at,
+  company_website,
+  recruiter_email,
+  job_posting_url,
+  priority,
+  notes,
 }: JobApplication) => {
+  const [isEditing, setIsEditing] = useState(false);
+
   const handleDelete = async (id: number) => {
     try {
       const res = await deleteApplication(id);
@@ -38,6 +48,36 @@ const JobCard = ({
       key={id}
       className="job-card border-foreground/50 relative rounded-t-sm border shadow-md"
     >
+      <div className="absolute z-30">
+        <EditForm
+          isTriggered={isEditing}
+          id={id}
+          job_title={job_title}
+          company_title={company_name}
+          company_location={company_location}
+          job_type={job_type}
+          status={status}
+          applied_at={applied_at}
+          workmode={work_mode}
+          company_website={company_website}
+          recruiter_email={recruiter_email}
+          job_posting_url={job_posting_url}
+          priority={priority}
+          notes={notes}
+        >
+          <div className="bg-foreground text-background absolute top-0 left-0 flex w-full items-center justify-between p-2">
+            <h1 className="px-2 tracking-widest">
+              Edit/Update job application
+            </h1>
+            <button
+              onClick={() => setIsEditing(!isEditing)}
+              className="text-red-600 transition-colors duration-200 hover:text-red-700"
+            >
+              <XSquareIcon size={32} weight="fill" className="" />
+            </button>
+          </div>
+        </EditForm>
+      </div>
       <div className="card-title">
         <h1 className="job-title px-2 pt-2 text-2xl font-bold tracking-tight">
           {job_title}
@@ -62,7 +102,10 @@ const JobCard = ({
       </div>
 
       <div className="action-buttons absolute top-0 right-0 flex gap-1 p-2">
-        <button className="action-edit rounded-lg">
+        <button
+          className="action-edit rounded-lg"
+          onClick={() => setIsEditing(true)}
+        >
           <PencilSimpleIcon size={32} weight="duotone" />
         </button>
         <button

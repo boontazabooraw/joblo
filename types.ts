@@ -34,7 +34,7 @@ export interface ApplicationDetails {
   job_type: string;
   work_mode: string;
   status: string;
-  date_applied: string;
+  applied_at: string;
   priority: string;
   company_website?: string;
   job_description?: string;

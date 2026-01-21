@@ -4,6 +4,7 @@ import { ApplicationDetails } from "@/types";
 import { XSquareIcon } from "@phosphor-icons/react";
 import React, { useContext, useState } from "react";
 import { CreateFormContext } from "../context/CreateFormContext";
+import { createApplication } from "@/lib/createApplication";
 
 interface IForm {
   isTriggered: boolean;
@@ -19,7 +20,7 @@ const CreateForm = ({ isTriggered, children }: IForm) => {
     job_type: "Full-time",
     work_mode: "",
     status: "Applied",
-    date_applied: "",
+    applied_at: "",
     priority: "Low Priority",
     company_website: "",
     job_description: "",
@@ -38,12 +39,16 @@ const CreateForm = ({ isTriggered, children }: IForm) => {
     }));
   };
 
-  const handleSubmit = (e: { preventDefault: () => void }) => {
-    e.preventDefault();
-    alert("Created");
+  const handleSubmit = async (e: { preventDefault: () => void }) => {
+    try {
+      e.preventDefault();
+      const res = await createApplication(data);
+      console.log(`Created...${res}`);
+    } catch (error) {
+      console.error(`Error: ${error}`);
+    }
   };
 
-  console.log(data);
 
   return (
     <div
@@ -114,7 +119,7 @@ const CreateForm = ({ isTriggered, children }: IForm) => {
                 id="dateapplied"
                 name="dateapplied"
                 onChange={(e) => {
-                  setData({ ...data, date_applied: e.target.value });
+                  setData({ ...data, applied_at: e.target.value });
                 }}
               ></input>
             </div>
@@ -200,8 +205,7 @@ const CreateForm = ({ isTriggered, children }: IForm) => {
             />
           </div>
           <button
-            type="submit"
-            onSubmit={handleSubmit}
+            onClick={handleSubmit}
             className="text-background h-14 w-full bg-green-600 text-xl font-bold transition-colors duration-200 hover:bg-green-700 lg:col-span-2"
           >
             Submit
